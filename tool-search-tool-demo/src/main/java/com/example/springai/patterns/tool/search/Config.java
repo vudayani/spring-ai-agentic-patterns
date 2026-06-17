@@ -13,7 +13,7 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
-package org.springaicommunity.tool.search;
+package com.example.springai.patterns.tool.search;
 
 import org.springaicommunity.tool.search.ToolSearcher;
 import org.springaicommunity.tool.searcher.LuceneToolSearcher;

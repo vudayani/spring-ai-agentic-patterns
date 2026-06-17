@@ -1,4 +1,4 @@
-package org.springaicommunity.promptcaching;
+package com.example.springai.patterns.promptcaching;
 
 import java.util.List;
 
@@ -98,7 +98,7 @@ public class Application {
                         totalCacheReadTokens += readTokens;
                     }
                 }
-                System.out.println("   [Response] " + response.getResult().getOutput().getContent() + "\n");
+                System.out.println("   [Response] " + response.getResult().getOutput().getText() + "\n");
             }
 
             System.out.println("\n=== 📊 CACHE METRICS ===");

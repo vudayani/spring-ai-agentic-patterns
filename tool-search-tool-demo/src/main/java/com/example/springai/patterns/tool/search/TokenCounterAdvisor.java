@@ -1,4 +1,4 @@
-package org.springaicommunity.tool.search;
+package com.example.springai.patterns.tool.search;
 
 import java.util.concurrent.atomic.AtomicInteger;
 

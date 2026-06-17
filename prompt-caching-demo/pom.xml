@@ -9,7 +9,7 @@
 		<version>3.4.0</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>org.springaicommunity</groupId>
+	<groupId>com.example.springai.patterns</groupId>
 	<artifactId>prompt-caching-demo</artifactId>
 	<version>1.0.0-SNAPSHOT</version>
 	<name>prompt-caching-demo</name>
