@@ -57,13 +57,6 @@ public class Application {
                 "Identify the strategic value propositions for both parties.",
                 "What are the performance milestones and success metrics?"
             };
-
-            // Using standard strategy without specific TTL to keep code clean and match the snippet exactly:
-            // AnthropicCacheOptions.builder().strategy(AnthropicCacheStrategy.SYSTEM_ONLY).build()
-            // (The blog mentioned you can use builder pattern)
-            
-            // Note: Since Anthropic API design might differ slightly between snapshots, we will use
-            // what's typically in the latest milestone.
             
             System.out.println("⏳ Analyzing 3,500+ token document across 5 different questions...\n");
 
@@ -74,7 +67,7 @@ public class Application {
                 System.out.println("▶️ Question " + (i + 1) + ": " + questions[i]);
                 
                 AnthropicChatOptions options = AnthropicChatOptions.builder()
-                        .model("claude-3-5-sonnet-20241022")
+                        .model("claude-sonnet-4-5-20250929")
                         .cacheOptions(AnthropicCacheOptions.builder()
                                 .strategy(AnthropicCacheStrategy.SYSTEM_ONLY)
                                 .build())
@@ -105,6 +98,7 @@ public class Application {
                         totalCacheReadTokens += readTokens;
                     }
                 }
+                System.out.println("   [Response] " + response.getResult().getOutput().getContent() + "\n");
             }
 
             System.out.println("\n=== 📊 CACHE METRICS ===");
@@ -122,6 +116,8 @@ public class Application {
             System.out.printf("Cost WITHOUT caching: $%.4f%n", withoutCachingCost);
             System.out.printf("Total Savings on Document Context: %.1f%%%n", ((withoutCachingCost - totalCachedCost) / withoutCachingCost) * 100);
             System.out.println("==========================\n");
+
+            
         };
     }
 }
