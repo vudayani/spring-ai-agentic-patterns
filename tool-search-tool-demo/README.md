@@ -189,3 +189,21 @@ Here are clothing shops open now: Foo, Bar, Baz..."
 - [Tool Search Tool README](../../tool-search-tool/README.md)
 - [Tool Searchers README](../../tool-searchers/README.md)
 - [Spring AI Recursive Advisors](https://docs.spring.io/spring-ai/reference/api/advisors-recursive.html)
+
+## Demo 2: Tool Argument Augmentation (Explainable AI)
+
+This demo showcases how to intercept an LLM's "inner thoughts" and reasoning during a tool call without changing the underlying tool's signature.
+
+### How to Run
+
+1. Open `tool-search-tool-demo/pom.xml` and ensure your API keys are set (or pass them as environment variables).
+2. **Important**: Before running, open `AugmenterApplication.java` and uncomment the `@SpringBootApplication` annotation (and comment it out in `Application.java` if it is active there to avoid conflicts).
+3. You can run the `AugmenterApplication` explicitly using Maven:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.main-class="com.example.springai.patterns.augmenter.AugmenterApplication"
+```
+
+### What to Expect
+
+You will see the standard conversational output, but right before the tool is executed, the `AugmentedToolCallbackProvider` intercepts the payload. The console will print the LLM's `innerThought`, `confidence`, and `memoryNotes` demonstrating how to build explainable AI agents.
