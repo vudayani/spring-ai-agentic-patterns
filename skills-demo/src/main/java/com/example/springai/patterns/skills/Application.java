@@ -42,8 +42,8 @@ public class Application {
 					
 					// Read, Write and Edit files tool
 					FileSystemTools.builder()
-					// .allowedPaths("/safe/workspace")
-    				.readOnly(true).build()
+					// .allowedDirectory("/safe/workspace")
+					.build()
 				)
 				
 				.defaultAdvisors(
