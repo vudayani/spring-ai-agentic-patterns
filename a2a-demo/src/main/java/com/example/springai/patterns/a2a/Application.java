@@ -37,7 +37,8 @@ public class Application {
 
 	@Bean
 	CommandLineRunner commandLineRunner(ChatClient.Builder chatClientBuilder,
-			@Value("${agent.tasks.paths:classpath:/agents}") List<Resource> agentPaths) {
+			@Value("${agent.tasks.paths:classpath:/agents}") List<Resource> agentPaths,
+			@Value("${a2a.remote-agent.url:http://localhost:8085/code-reviewer}") String remoteAgentUrl) {
 
 		return args -> {
 			var localSubagentTypes = ClaudeSubagentType.builder()
@@ -50,9 +51,9 @@ public class Application {
 				.subagentTypes(localSubagentTypes)
 				.subagentReferences(ClaudeSubagentReferences.fromResources(agentPaths))
 
-				// Add A2A Subagent (remote microservice on port 8081)
+				// Add A2A Subagent (remote microservice on port 8085)
 				.subagentTypes(new SubagentType(new A2ASubagentResolver(), new A2ASubagentExecutor()))
-				.subagentReferences(new SubagentReference("http://localhost:8081/code-reviewer", A2ASubagentDefinition.KIND))
+				.subagentReferences(new SubagentReference(remoteAgentUrl, A2ASubagentDefinition.KIND))
 				.build();
 
 			ChatClient chatClient = chatClientBuilder // @formatter:off
@@ -94,7 +95,7 @@ public class Application {
 
 			System.out.println("\n🚀 Lead Orchestrator ready with Local & Remote A2A Subagents.");
 			System.out.println("   Local Subagents: java-style-checker (markdown)");
-			System.out.println("   Remote A2A Subagent: code-reviewer (http://localhost:8081/code-reviewer)\n");
+			System.out.println("   Remote A2A Subagent: code-reviewer (" + remoteAgentUrl + ")\n");
 
 			try (Scanner scanner = new Scanner(System.in)) {
 				while (true) {

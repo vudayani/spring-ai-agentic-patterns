@@ -6,7 +6,7 @@ A demonstration of combining local in-process subagents with remote subagents us
 
 In this example, the main orchestrator coordinates both local and remote agents using `TaskTool`:
 * **Local Subagent (`java-style-checker`)**: Defined via Markdown, runs in-process inside the same JVM.
-* **Remote Subagent (`code-reviewer`)**: An independent microservice on port `8081` communicating via A2A (JSON-RPC over HTTP).
+* **Remote Subagent (`code-reviewer`)**: An independent microservice on port `8085` communicating via A2A (JSON-RPC over HTTP).
 
 ## Quick Start
 
@@ -30,7 +30,7 @@ mvn spring-boot:run
 Run a style check on Application.java
 ```
 
-* **Remote A2A Delegation** (delegated over HTTP to the `code-reviewer` agent on `:8081`):
+* **Remote A2A Delegation** (delegated over HTTP to the `code-reviewer` agent on `:8085`):
 ```text
 Run a security audit on Application.java
 ```
@@ -38,6 +38,6 @@ Run a security audit on Application.java
 ## Architecture
 
 * **Orchestrator (`a2a-demo`)**: Registers local markdown agents alongside remote A2A endpoints in a single `TaskTool`.
-* **A2ASubagentResolver**: Fetches the remote agent's capabilities from `http://localhost:8081/code-reviewer/.well-known/agent-card.json`.
+* **A2ASubagentResolver**: Fetches the remote agent's capabilities from `http://localhost:8085/code-reviewer/.well-known/agent-card.json`.
 * **A2ASubagentExecutor**: Dispatches tasks to the remote agent using JSON-RPC 2.0.
-* **Remote Agent (`a2a-remote-agent`)**: Standalone Spring Boot microservice on port `8081` handling security reviews.
+* **Remote Agent (`a2a-remote-agent`)**: Standalone Spring Boot microservice on port `8085` handling security reviews.

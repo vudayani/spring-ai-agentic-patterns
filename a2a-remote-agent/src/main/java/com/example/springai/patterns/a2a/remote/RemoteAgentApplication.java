@@ -37,7 +37,7 @@ import org.springframework.context.annotation.Bean;
 public class RemoteAgentApplication {
 
 	private static final Logger logger = LoggerFactory.getLogger(RemoteAgentApplication.class);
-	public static final int PORT = 8081;
+	public static final int PORT = 8085;
 	public static final String AGENT_PATH = "/code-reviewer";
 	private static final ObjectMapper MAPPER = Utils.OBJECT_MAPPER;
 
@@ -80,7 +80,7 @@ public class RemoteAgentApplication {
 
 			// 2. A2A Discovery Endpoint: /.well-known/agent-card.json
 			server.createContext(AGENT_PATH + "/.well-known/agent-card.json", exchange -> {
-				logger.info("[REMOTE A2A SERVER :8081] 📡 AgentCard requested by Lead Orchestrator");
+				logger.info("[REMOTE A2A SERVER :" + PORT + "] 📡 AgentCard requested by Lead Orchestrator");
 				byte[] bytes = cardJson.getBytes(StandardCharsets.UTF_8);
 				exchange.getResponseHeaders().set("Content-Type", "application/json");
 				exchange.sendResponseHeaders(200, bytes.length);
@@ -102,7 +102,7 @@ public class RemoteAgentApplication {
 					String id = json.has("id") ? json.get("id").asText() : UUID.randomUUID().toString();
 
 					String prompt = extractPrompt(json);
-					logger.info("[REMOTE A2A SERVER :8081] 📥 Received Task delegation via A2A: \"{}\"", prompt);
+					logger.info("[REMOTE A2A SERVER :" + PORT + "] 📥 Received Task delegation via A2A: \"{}\"", prompt);
 
 					String auditReport = performSecurityAudit(prompt);
 
@@ -128,7 +128,7 @@ public class RemoteAgentApplication {
 					try (OutputStream os = exchange.getResponseBody()) {
 						os.write(respBytes);
 					}
-					logger.info("[REMOTE A2A SERVER :8081] 📤 Sent security audit result back via JSON-RPC");
+					logger.info("[REMOTE A2A SERVER :" + PORT + "] 📤 Sent security audit result back via JSON-RPC");
 				}
 				catch (Exception e) {
 					logger.error("Error processing A2A request: {}", e.getMessage(), e);
