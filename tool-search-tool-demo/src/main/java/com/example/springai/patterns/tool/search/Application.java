@@ -4,15 +4,15 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.toolsearch.ToolSearchToolCallingAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.ai.tool.toolsearch.ToolIndex;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
-
-import org.springaicommunity.tool.search.ToolSearchToolCallAdvisor;
-import org.springaicommunity.tool.search.ToolSearcher;
 
 @SpringBootApplication
 public class Application {
@@ -22,10 +22,10 @@ public class Application {
 	}
 
 	@Bean
-	CommandLineRunner runComparison(ChatClient.Builder chatClientBuilder, ToolSearcher toolSearcher) {
+	CommandLineRunner runComparison(ChatClient.Builder chatClientBuilder, ToolIndex toolIndex) {
 		return args -> {
 			String promptText = """
-					Help me plan what to wear today in Amsterdam.
+					Help me plan what to wear today in Bangalore.
 					Please suggest clothing shops that are open right now.
 					Do not make assumptions about the date or time; use your tools.
 					""";
@@ -56,9 +56,9 @@ public class Application {
 
 			System.out.println("\n=== ✨ PHASE 2: DYNAMIC TOOL DISCOVERY (TOKEN SAVINGS ACTIVE) ===");
 
-			// 2. Wrap the same tools inside the Tool Search Tool Advisor instead
-			var toolSearchAdvisor = ToolSearchToolCallAdvisor.builder()
-					.toolSearcher(toolSearcher)
+			// 2. Wrap the same tools inside the official Tool Search Tool Advisor instead
+			var toolSearchAdvisor = ToolSearchToolCallingAdvisor.builder()
+					.toolIndex(toolIndex)
 					.referenceToolNameAccumulation(false)
 					.build();
 
@@ -69,7 +69,10 @@ public class Application {
 					.build();
 
 			System.out.println("⏳ Sending request with ONLY the 'toolSearchTool' visible initially...");
-			String response2 = dynamicClient.prompt(promptText).call().content();
+			String response2 = dynamicClient.prompt(promptText)
+					.advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "session-dynamic-1"))
+					.call()
+					.content();
 
 			long optimizedPromptTokens = dynamicTokens.getPromptTokens();
 			long optimizedTotalTokens = dynamicTokens.getTotalTokens();

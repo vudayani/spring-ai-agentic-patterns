@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.4.0</version>
+		<version>4.0.0</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.example.springai.patterns</groupId>
@@ -19,8 +19,6 @@
 		<java.version>17</java.version>
 		<maven.deploy.skip>true</maven.deploy.skip>
 		<spring-ai.version>2.0.2</spring-ai.version>
-		<!-- Override Jackson version to fix Anthropic SDK compatibility issue -->
-		<jackson-bom.version>2.17.2</jackson-bom.version>
 	</properties>
 
 	<dependencies>

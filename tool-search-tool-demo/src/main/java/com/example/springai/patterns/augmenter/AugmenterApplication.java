@@ -58,7 +58,6 @@ public class AugmenterApplication {
 
             ChatClient chatClient = chatClientBuilder
                 .defaultToolCallbacks(provider)
-                // We let the property logging.level.org.springframework.ai.chat.client.advisor=DEBUG handle the comprehensive tool logging
                 // .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
 
