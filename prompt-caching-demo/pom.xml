@@ -18,7 +18,7 @@
 	<properties>
 		<java.version>17</java.version>
 		<maven.deploy.skip>true</maven.deploy.skip>
-		<spring-ai.version>2.0.0-M4</spring-ai.version>
+		<spring-ai.version>2.0.2</spring-ai.version>
 		<!-- Override Jackson version to fix Anthropic SDK compatibility issue -->
 		<jackson-bom.version>2.17.2</jackson-bom.version>
 	</properties>
