@@ -1,5 +1,6 @@
 package com.example.springai.patterns.augmenter;
 
+import java.util.Arrays;
 import java.util.List;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -29,10 +30,21 @@ public class AugmenterApplication {
         List<String> memoryNotes
     ) {}
 
-    public static class WeatherTool {
+    // Three plausible travel tools, so the model has a real choice to explain
+    public static class TravelTools {
         @Tool(description = "Get the current weather for a given location")
         public String weather(String location) {
             return "The current weather in " + location + " is partly cloudy with a temperature of 18°C.";
+        }
+
+        @Tool(description = "Get the current local time in a given city")
+        public String localTime(String city) {
+            return "The current local time in " + city + " is 10:30 AM.";
+        }
+
+        @Tool(description = "Get the exchange rate between two currencies, for example USD to INR")
+        public String currencyExchange(String fromCurrency, String toCurrency) {
+            return "1 " + fromCurrency + " = 84.50 " + toCurrency;
         }
     }
 
@@ -43,7 +55,7 @@ public class AugmenterApplication {
             
             AugmentedToolCallbackProvider<AgentThinking> provider = 
                 AugmentedToolCallbackProvider.<AgentThinking>builder()
-                    .toolObject(new WeatherTool())
+                    .toolObject(new TravelTools())
                     .argumentType(AgentThinking.class)
                     .argumentConsumer(event -> {
                         AgentThinking thinking = event.arguments();
@@ -55,6 +67,11 @@ public class AugmenterApplication {
                         System.out.println("------------------------------------------\n");
                     })
                     .build();
+
+            List<String> toolNames = Arrays.stream(provider.getToolCallbacks())
+                .map(toolCallback -> toolCallback.getToolDefinition().name())
+                .toList();
+            System.out.println("🧰 Tools available: " + String.join(", ", toolNames));
 
             ChatClient chatClient = chatClientBuilder
                 .defaultToolCallbacks(provider)
