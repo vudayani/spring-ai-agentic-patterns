@@ -27,8 +27,8 @@ public class Application {
 		SpringApplication.run(Application.class, args);
 	}
 
-	// Find the top 10 prime numbers, then group them in groups of 2, and finally print
-	// the numbers in reverse order. Use TodoWrite to organize your tasks.
+	private static final String DEMO_PROMPT = "Find the first 10 prime numbers, group them into pairs, "
+			+ "and print the pairs in reverse order. Use TodoWrite to organize your tasks.";
 
 	@Bean
 	CommandLineRunner commandLineRunner(ChatClient.Builder chatClientBuilder,
@@ -54,19 +54,27 @@ public class Application {
 				.build();
 				// @formatter:on
 
-			// Start the chat loop
-			System.out.println("\nI am your assistant.\n");
+			System.out.println("\n> USER: " + DEMO_PROMPT);
+			System.out.println("\n> ASSISTANT: " + ask(chatClient, DEMO_PROMPT));
 
 			try (Scanner scanner = new Scanner(System.in)) {
 				while (true) {
 					System.out.print("\n> USER: ");
-					System.out.println("\n> ASSISTANT: " + chatClient.prompt(scanner.nextLine())
-						.advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "session-1"))
-						.call()
-						.content());
+					String input = scanner.nextLine();
+					if (input.isBlank()) {
+						continue;
+					}
+					System.out.println("\n> ASSISTANT: " + ask(chatClient, input));
 				}
 			}
 		};
+	}
+
+	private static String ask(ChatClient chatClient, String prompt) {
+		return chatClient.prompt(prompt)
+			.advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "session-1"))
+			.call()
+			.content();
 	}
 
 	public class TodoUpdateEvent extends ApplicationEvent {

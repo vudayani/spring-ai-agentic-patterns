@@ -24,12 +24,14 @@ export OPENAI_API_KEY=your-key-here
 mvn spring-boot:run
 ```
 
-3. When prompted `USER: `, type:
+3. The demo prompt runs automatically at startup (`DEMO_PROMPT` in `Application.java`):
 ```text
-Help me choose an EU country to visit next.
+Help me choose an EU country to visit next?
 ```
 
-4. The agent will respond by presenting interactive multiple-choice questions right in your terminal. Use your keyboard to select the answers!
+4. The agent will respond by presenting interactive multiple-choice questions right in your terminal. Type your answers to continue.
+
+5. Afterwards, the `USER: ` prompt stays open for follow-up questions. Press Ctrl+C to exit.
 
 ## Architecture
 

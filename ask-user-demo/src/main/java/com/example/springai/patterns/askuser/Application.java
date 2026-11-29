@@ -18,6 +18,8 @@ import org.springframework.core.Ordered;
 @SpringBootApplication
 public class Application {
 
+	private static final String DEMO_PROMPT = "Help me choose an EU country to visit next?";
+
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
 	}
@@ -43,19 +45,27 @@ public class Application {
 				.build();
 				// @formatter:on
 
-			// Start the chat loop
-			System.out.println("\nI am your assistant.\n");
+			System.out.println("\nUSER: " + DEMO_PROMPT);
+			System.out.println("\nASSISTANT: " + ask(chatClient, DEMO_PROMPT));
 
 			try (Scanner scanner = new Scanner(System.in)) {
 				while (true) {
 					System.out.print("\nUSER: ");
-					System.out.println("\nASSISTANT: " + chatClient.prompt(scanner.nextLine())
-						.advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "session-1"))
-						.call()
-						.content());
+					String input = scanner.nextLine();
+					if (input.isBlank()) {
+						continue;
+					}
+					System.out.println("\nASSISTANT: " + ask(chatClient, input));
 				}
 			}
 		};
+	}
+
+	private static String ask(ChatClient chatClient, String prompt) {
+		return chatClient.prompt(prompt)
+			.advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "session-1"))
+			.call()
+			.content();
 	}
 
 }

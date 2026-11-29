@@ -11,7 +11,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
-// @SpringBootApplication
+@SpringBootApplication
 public class AugmenterApplication {
 
     public static void main(String[] args) {
@@ -61,7 +61,7 @@ public class AugmenterApplication {
                 // .defaultAdvisors(new SimpleLoggerAdvisor())
                 .build();
 
-            String prompt = "I'm travelling to Amsterdam today. What should I wear?";
+            String prompt = "I'm travelling to Bangalore today. What should I wear?";
             System.out.println("👤 User: " + prompt);
             System.out.println("⏳ Agent is thinking and executing tools...");
 

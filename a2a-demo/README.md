@@ -13,27 +13,28 @@ In this example, the main orchestrator coordinates both local and remote agents 
 ### 1. Start the Remote Agent (Terminal 1)
 ```bash
 cd a2a-remote-agent
+export OPENAI_API_KEY=your-key-here
 mvn spring-boot:run
 ```
 
 ### 2. Start the Lead Orchestrator (Terminal 2)
 ```bash
 cd a2a-demo
-export ANTHROPIC_API_KEY=your-key-here
+export OPENAI_API_KEY=your-key-here
 mvn spring-boot:run
 ```
 
-### 3. Try the Prompts
+### 3. Watch the Demo Prompt
 
-* **Local Delegation** (handled in-memory by `java-style-checker`):
+The orchestrator runs this prompt automatically at startup (`DEMO_PROMPT` in `Application.java`):
 ```text
-Run a style check on Application.java
+Review src/main/java/com/example/springai/patterns/a2a/Application.java for style and security.
 ```
+The style check goes to the local `java-style-checker`; the security review goes over A2A to the remote `code-reviewer` on `:8085`.
 
-* **Remote A2A Delegation** (delegated over HTTP to the `code-reviewer` agent on `:8085`):
-```text
-Run a security audit on Application.java
-```
+Afterwards, the `USER:` prompt stays open for follow-up questions, for example:
+* `Run a style check on Application.java` (local only)
+* `Run a security audit on Application.java` (remote only)
 
 ## Architecture
 

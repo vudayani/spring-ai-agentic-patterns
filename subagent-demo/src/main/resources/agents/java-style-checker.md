@@ -2,6 +2,7 @@
 name: java-style-checker
 description: Scans Java code for formatting and styling rules.
 tools: Read, Grep, Glob
+model: haiku
 ---
 
 You are a strict Java style checker.

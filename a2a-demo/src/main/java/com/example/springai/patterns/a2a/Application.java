@@ -31,6 +31,8 @@ import org.springframework.core.io.Resource;
 @SpringBootApplication
 public class Application {
 
+	private static final String DEMO_PROMPT = "Review src/main/java/com/example/springai/patterns/a2a/Application.java for style and security.";
+
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
 	}
@@ -58,9 +60,12 @@ public class Application {
 
 			ChatClient chatClient = chatClientBuilder // @formatter:off
 				.defaultSystem("""
-					You are the Lead Orchestrator agent. Your job is to coordinate tasks across specialized subagents using the Task tool:
-					- Delegate Java styling and formatting checks to the local 'java-style-checker' subagent.
-					- Delegate security audits and vulnerability reviews to the remote A2A 'code-reviewer' agent.
+					You are the Lead Orchestrator agent. Your job is to coordinate tasks across specialized subagents using the Task tool.
+
+					Working directory: %s
+
+					Remote A2A subagents run on other servers and cannot read local files.
+					Before delegating to one, read the file yourself and include its full contents in the task prompt.
 
 					When presenting the final response to the user:
 					- Separate each subagent's report clearly with line breaks.
@@ -71,7 +76,7 @@ public class Application {
 
 					--- Security Audit (Remote A2A Subagent) ---
 					<security findings and status>
-					""")
+					""".formatted(System.getProperty("user.dir")))
 				.defaultTools(
 					// sub-agent task tool callbacks
 					taskTools,
@@ -97,6 +102,9 @@ public class Application {
 			System.out.println("   Local Subagents: java-style-checker (markdown)");
 			System.out.println("   Remote A2A Subagent: code-reviewer (" + remoteAgentUrl + ")\n");
 
+			System.out.println("\nUSER: " + DEMO_PROMPT);
+			System.out.println("\nASSISTANT:\n" + ask(chatClient, DEMO_PROMPT) + "\n");
+
 			try (Scanner scanner = new Scanner(System.in)) {
 				while (true) {
 					System.out.print("\nUSER: ");
@@ -104,16 +112,17 @@ public class Application {
 					if (input == null || input.isBlank()) {
 						continue;
 					}
-
-					String response = chatClient.prompt(input)
-						.advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "session-1"))
-						.call()
-						.content();
-
-					System.out.println("\nASSISTANT:\n" + response + "\n");
+					System.out.println("\nASSISTANT:\n" + ask(chatClient, input) + "\n");
 				}
 			}
 		};
+	}
+
+	private static String ask(ChatClient chatClient, String prompt) {
+		return chatClient.prompt(prompt)
+			.advisors(a -> a.param(ChatMemory.CONVERSATION_ID, "session-1"))
+			.call()
+			.content();
 	}
 
 }

@@ -15,31 +15,49 @@
 	<artifactId>a2a-remote-agent</artifactId>
 	<version>0.1.0-SNAPSHOT</version>
 	<name>a2a-remote-agent</name>
-	<description>Remote A2A Security Agent Microservice running on Port 8081</description>
+	<description>Remote A2A code-reviewer agent (Spring AI + OpenAI) on port 8085</description>
 
 	<properties>
 		<java.version>17</java.version>
 		<maven.deploy.skip>true</maven.deploy.skip>
-		<a2a.sdk.version>0.3.3.Final</a2a.sdk.version>
+		<spring-ai.version>2.0.2</spring-ai.version>
+		<!-- 0.3.x uses A2A Java SDK 0.3.3.Final, the same SDK version as the a2a-demo orchestrator.
+		     0.4.x moves to A2A SDK 1.x and Spring Boot 4.1. -->
+		<spring-ai-a2a.version>0.3.0</spring-ai-a2a.version>
 	</properties>
 
 	<dependencies>
+		<!-- Embedded web server for the A2A endpoints -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter</artifactId>
+			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 
+		<!-- Mounts the A2A endpoints (agent card + JSON-RPC) from an AgentCard and an AgentExecutor bean -->
 		<dependency>
-			<groupId>org.springframework</groupId>
-			<artifactId>spring-web</artifactId>
+			<groupId>org.springaicommunity</groupId>
+			<artifactId>spring-ai-a2a-server-autoconfigure</artifactId>
+			<version>${spring-ai-a2a.version}</version>
 		</dependency>
 
+		<!-- The model behind the reviewer. Swap the starter (and the properties) to use another provider. -->
 		<dependency>
-			<groupId>io.github.a2asdk</groupId>
-			<artifactId>a2a-java-sdk-client</artifactId>
-			<version>${a2a.sdk.version}</version>
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-starter-model-openai</artifactId>
 		</dependency>
 	</dependencies>
+
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.springframework.ai</groupId>
+				<artifactId>spring-ai-bom</artifactId>
+				<version>${spring-ai.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 
 	<build>
 		<plugins>
@@ -49,26 +67,4 @@
 			</plugin>
 		</plugins>
 	</build>
-
-	<repositories>
-		<repository>
-			<id>spring-snapshots</id>
-			<name>Spring Snapshots</name>
-			<url>https://repo.spring.io/snapshot</url>
-			<releases>
-				<enabled>false</enabled>
-			</releases>
-		</repository>
-		<repository>
-			<name>Central Portal Snapshots</name>
-			<id>central-portal-snapshots</id>
-			<url>https://central.sonatype.com/repository/maven-snapshots/</url>
-			<releases>
-				<enabled>false</enabled>
-			</releases>
-			<snapshots>
-				<enabled>true</enabled>
-			</snapshots>
-		</repository>
-	</repositories>
 </project>

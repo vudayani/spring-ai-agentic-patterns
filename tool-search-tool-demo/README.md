@@ -196,13 +196,18 @@ This demo showcases how to intercept an LLM's "inner thoughts" and reasoning dur
 
 ### How to Run
 
-1. Open `tool-search-tool-demo/pom.xml` and ensure your API keys are set (or pass them as environment variables).
-2. **Important**: Before running, open `AugmenterApplication.java` and uncomment the `@SpringBootApplication` annotation (and comment it out in `Application.java` if it is active there to avoid conflicts).
-3. You can run the `AugmenterApplication` explicitly using Maven:
+1. Export your API key (`OPENAI_API_KEY`) in the terminal you run from.
+2. This module contains two `@SpringBootApplication` classes. No code changes are needed to switch between them; pick one on the command line:
 
 ```bash
-mvn spring-boot:run -Dspring-boot.run.main-class="com.example.springai.patterns.augmenter.AugmenterApplication"
+# Demo 1: Tool Search Tool comparison (default, set via <start-class> in pom.xml)
+mvn spring-boot:run
+
+# Demo 2: Tool Argument Augmentation
+mvn spring-boot:run -Dspring-boot.run.main-class=com.example.springai.patterns.augmenter.AugmenterApplication
 ```
+
+The two classes live in sibling packages (`tool.search` and `augmenter`), so their component scans don't overlap.
 
 ### What to Expect
 

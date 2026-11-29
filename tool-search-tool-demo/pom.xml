@@ -21,6 +21,9 @@
 		<java.version>17</java.version>
 		<maven.deploy.skip>true</maven.deploy.skip>
 		<spring-ai.version>2.0.2</spring-ai.version>
+		<!-- Two @SpringBootApplication classes live in this module. This is the default;
+		     run the augmenter with -Dspring-boot.run.main-class=com.example.springai.patterns.augmenter.AugmenterApplication -->
+		<start-class>com.example.springai.patterns.tool.search.Application</start-class>
 	</properties>
 
 	<dependencies>
