@@ -67,7 +67,7 @@ public class Application {
                 System.out.println("▶️ Question " + (i + 1) + ": " + questions[i]);
                 
                 AnthropicChatOptions options = AnthropicChatOptions.builder()
-                        .model("claude-sonnet-4-5-20250929")
+                        .model("claude-sonnet-5-5")
                         .cacheOptions(AnthropicCacheOptions.builder()
                                 .strategy(AnthropicCacheStrategy.SYSTEM_ONLY)
                                 .build())
