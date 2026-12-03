@@ -106,11 +106,11 @@ public class Application {
             System.out.printf("Total Tokens Read from Cache (90%% Discount): %d%n", totalCacheReadTokens);
             
             // Assuming 3,500 token document
-            double writeCost = (totalCacheWriteTokens / 1_000_000.0) * 3.75;
-            double readCost = (totalCacheReadTokens / 1_000_000.0) * 0.30;
+            double writeCost = (totalCacheWriteTokens / 1_000_000.0) * 2.50;
+            double readCost = (totalCacheReadTokens / 1_000_000.0) * 0.10;
             double totalCachedCost = writeCost + readCost;
             
-            double withoutCachingCost = ((totalCacheWriteTokens + totalCacheReadTokens) / 1_000_000.0) * 3.00;
+            double withoutCachingCost = ((totalCacheWriteTokens + totalCacheReadTokens) / 1_000_000.0) * 2.00;
             
             System.out.printf("Cost WITH caching: $%.4f%n", totalCachedCost);
             System.out.printf("Cost WITHOUT caching: $%.4f%n", withoutCachingCost);
